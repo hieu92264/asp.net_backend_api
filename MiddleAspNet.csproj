@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Modules\Auth\Contracts\**" />
+    <Compile Remove="Modules\Auth\Persistence\**" />
+    <Content Remove="Modules\Auth\Contracts\**" />
+    <Content Remove="Modules\Auth\Persistence\**" />
+    <EmbeddedResource Remove="Modules\Auth\Contracts\**" />
+    <EmbeddedResource Remove="Modules\Auth\Persistence\**" />
+    <None Remove="Modules\Auth\Contracts\**" />
+    <None Remove="Modules\Auth\Persistence\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.28" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.28">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="8.0.3" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Core\Authentication\" />
+    <Folder Include="Core\Exceptions\" />
+    <Folder Include="Core\Localization\" />
+    <Folder Include="Core\Responses\" />
+    <Folder Include="Migrations\" />
+    <Folder Include="Modules\Auth\Controllers\" />
+    <Folder Include="Modules\Auth\Services\" />
+    <Folder Include="Modules\Organization\" />
+    <Folder Include="Resources\" />
+  </ItemGroup>
+
+</Project>
