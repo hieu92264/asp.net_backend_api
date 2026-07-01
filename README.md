@@ -111,10 +111,66 @@ Build project:
 dotnet build
 ```
 
+Restore packages:
+
+```powershell
+dotnet restore
+```
+
+Run project:
+
+```powershell
+dotnet run
+```
+
+## EF Core And Database Commands
+
+Install EF Core CLI tool:
+
+```powershell
+dotnet tool install --global dotnet-ef
+```
+
+Update EF Core CLI tool:
+
+```powershell
+dotnet tool update --global dotnet-ef
+```
+
+Check EF Core CLI version:
+
+```powershell
+dotnet ef --version
+```
+
 Add a new migration after changing entities or `AppDbContext`:
 
 ```powershell
 dotnet ef migrations add MigrationName
+```
+
+Add a migration into the `Migrations` folder:
+
+```powershell
+dotnet ef migrations add MigrationName -o Migrations
+```
+
+Remove the last migration if it has not been applied to the database:
+
+```powershell
+dotnet ef migrations remove
+```
+
+Force remove the last migration:
+
+```powershell
+dotnet ef migrations remove -f
+```
+
+List migrations:
+
+```powershell
+dotnet ef migrations list
 ```
 
 Apply migrations:
@@ -123,10 +179,58 @@ Apply migrations:
 dotnet ef database update
 ```
 
-List migrations:
+Rollback database to a specific migration:
 
 ```powershell
-dotnet ef migrations list
+dotnet ef database update MigrationName
+```
+
+Rollback database to an empty state before the first migration:
+
+```powershell
+dotnet ef database update 0
+```
+
+Drop the configured database:
+
+```powershell
+dotnet ef database drop
+```
+
+Drop the configured database without confirmation:
+
+```powershell
+dotnet ef database drop -f
+```
+
+Generate SQL script for all migrations:
+
+```powershell
+dotnet ef migrations script
+```
+
+Generate SQL script from one migration to another:
+
+```powershell
+dotnet ef migrations script FromMigration ToMigration
+```
+
+Generate an idempotent SQL script that can be safely run on different database states:
+
+```powershell
+dotnet ef migrations script --idempotent
+```
+
+Create the local MySQL database manually:
+
+```sql
+CREATE DATABASE middle_aspnet CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Drop the local MySQL database manually:
+
+```sql
+DROP DATABASE middle_aspnet;
 ```
 
 ## Notes

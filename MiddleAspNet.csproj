@@ -8,13 +8,9 @@
 
   <ItemGroup>
     <Compile Remove="Modules\Auth\Contracts\**" />
-    <Compile Remove="Modules\Auth\Persistence\**" />
     <Content Remove="Modules\Auth\Contracts\**" />
-    <Content Remove="Modules\Auth\Persistence\**" />
     <EmbeddedResource Remove="Modules\Auth\Contracts\**" />
-    <EmbeddedResource Remove="Modules\Auth\Persistence\**" />
     <None Remove="Modules\Auth\Contracts\**" />
-    <None Remove="Modules\Auth\Persistence\**" />
   </ItemGroup>
 
   <ItemGroup>

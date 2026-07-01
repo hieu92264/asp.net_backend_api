@@ -1,8 +1,9 @@
-﻿using System;
+﻿namespace MiddleAspNet.Modules.Auth.Controllers;
+using System;
 
-public class Class1
+public class AuthController
 {
-	public Class1()
+	public AuthController()
 	{
 	}
 }
